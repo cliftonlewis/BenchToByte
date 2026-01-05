@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BenchToByte | Comprehensive Manual</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #475569;
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --text: #1e293b;
+            --code-bg: #1e293b;
+            --code-text: #e2e8f0;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Layout */
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 250px;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            padding: 2rem;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .main-content {
+            margin-left: 300px;
+            padding: 4rem 2rem;
+            max-width: 800px;
+        }
+
+        .sidebar h3 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--secondary);
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 0.5rem 0;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .sidebar a:hover {
+            color: var(--primary);
+        }
+
+        /* Typography */
+        h1 { font-size: 2.5rem; margin-bottom: 0.5rem; letter-spacing: -0.03em; }
+        h2 { font-size: 1.75rem; margin-top: 3rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
+        h3 { font-size: 1.25rem; margin-top: 2rem; color: var(--primary-dark); }
+        p { margin-bottom: 1.5rem; }
+
+        /* Components */
+        code {
+            background: #f1f5f9;
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+            font-family: 'Menlo', 'Monaco', monospace;
+            font-size: 0.9em;
+            color: #d946ef;
+        }
+
+        pre {
+            background: var(--code-bg);
+            color: var(--code-text);
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+
+        pre code {
+            background: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note {
+            background: #eff6ff;
+            border-left: 4px solid var(--primary);
+            padding: 1rem 1.5rem;
+            border-radius: 4px;
+            margin: 1.5rem 0;
+        }
+
+        .warning {
+            background: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 1rem 1.5rem;
+            border-radius: 4px;
+            margin: 1.5rem 0;
+        }
+
+        /* Print Styles (PDF Generation) */
+        @media print {
+            .sidebar { display: none; }
+            .main-content { margin: 0; padding: 0; max-width: 100%; }
+            body { background: white; font-size: 12pt; }
+            pre { border: 1px solid #ddd; background: #f9f9f9; color: black; }
+            code { color: black; border: 1px solid #eee; }
+            h2 { page-break-before: always; }
+            h1, h2, h3 { color: black; }
+            a { text-decoration: underline; color: black; }
+            .note, .warning { border: 1px solid #ccc; border-left-width: 4px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="layout">
+    <nav class="sidebar">
+        <div style="font-weight: bold; font-size: 1.2rem; margin-bottom: 1rem;">BenchToByte</div>
+        
+        <h3>Getting Started</h3>
+        <ul>
+            <li><a href="#introduction">Introduction</a></li>
+            <li><a href="#installation">Installation</a></li>
+            <li><a href="#quickstart">Quick Start</a></li>
+        </ul>
+
+        <h3>Core Concepts</h3>
+        <ul>
+            <li><a href="#recording">Recording Sessions</a></li>
+            <li><a href="#annotations">Annotations</a></li>
+            <li><a href="#exporting">Exporting Data</a></li>
+            <li><a href="#isolation">Project Isolation</a></li>
+        </ul>
+
+        <h3>Reference</h3>
+        <ul>
+            <li><a href="#cli-reference">CLI Commands</a></li>
+            <li><a href="#configuration">Configuration</a></li>
+            <li><a href="#troubleshooting">Troubleshooting</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <header>
+            <h1>BenchToByte Manual</h1>
+            <p class="subtitle">Version 0.1.0 • The Invisible Bioinformatics Notebook</p>
+        </header>
+
+        <section id="introduction">
+            <h2>1. Introduction</h2>
+            <p>
+                <b>BenchToByte (btb)</b> is a specialised tool for bioinformaticians who work in the terminal. unlike generic session recorders, <code>btb</code> understands the semantic structure of your work. It knows when you run a command, what output belongs to that command, and whether it succeeded or failed.
+            </p>
+            <p>
+                It is designed to be "invisible"—you run your analysis as usual, and <code>btb</code> acts as a silent scribe, ensuring you never lose a command or an important result.
+            </p>
+        </section>
+
+        <section id="installation">
+            <h2>2. Installation</h2>
+            
+            <h3>Prerequisites</h3>
+            <ul>
+                <li>Python 3.9 or higher</li>
+                <li>MacOS or Linux</li>
+                <li>Zsh or Bash shell</li>
+            </ul>
+
+            <h3>Method A: Development Install</h3>
+            <p>Use this if you have the source code folder.</p>
+            <pre><code>cd BenchToByte
+pip install -e .</code></pre>
+
+            <h3>Method B: Portable Install (Wheel)</h3>
+            <p>Use this to install on a remote server, HPC cluster, or colleague's laptop.</p>
+            <ol>
+                <li>Locate the <code>.whl</code> file in the <code>dist/</code> folder.</li>
+                <li>Transfer it to the target machine (scp, rsync, etc).</li>
+                <li>Run:</li>
+            </ol>
+            <pre><code>pip install bench_to_byte-0.1.0-py3-none-any.whl</code></pre>
+        </section>
+
+        <section id="quickstart">
+            <h2>3. Quick Start</h2>
+            <p>Follow these four steps to capture your first experiment.</p>
+            
+            <div class="container">
+                <div style="text-align: right; margin-bottom: 1rem;">
+                    <!-- Simulated "Linked PDF" -->
+                    <a href="#" onclick="window.print(); return false;" style="display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; color: #dc2626; font-weight: 500; font-size: 0.95rem;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                        BenchToByte_Manual.pdf (Print to Save)
+                    </a>
+                </div>
+                
+                <div class="card">
+                    <div class="note">
+                        <strong>Tip:</strong> You can use `benchtobyte` or `btb` interchangeably.
+                    </div>
+                </div>
+            </div>
+
+            <pre><code># 1. Initialise DB
+btb init
+
+# 2. Start Recording
+btb session --name "Trial Run"
+
+# 3. Work (You are now in a tracked subshell)
+echo "Hello Science"
+mkdir results
+
+# 4. Finish
+exit
+
+# 5. Export
+btb export 1</code></pre>
+        </section>
+
+        <section id="recording">
+            <h2>4. Recording Sessions</h2>
+            <p>
+                When you run <code>btb session</code>, a new shell (Zsh) is spawned. This shell has special hooks ("preexec" and "precmd") injected into it.
+            </p>
+            
+            <h3>Environment Variables</h3>
+            <p>
+                BenchToByte preserves your environment. If you activate a Conda environment inside a session, it works as expected.
+            </p>
+            <pre><code>btb session
+conda activate qiime2
+# This works and is recorded!</code></pre>
+        </section>
+
+        <section id="annotations">
+            <h2>5. Live Annotations</h2>
+            <p>
+                Context is key. You can add notes to the active session from any terminal window, or even from within the session itself.
+            </p>
+            <pre><code>btb note "Checking read quality before trimming"</code></pre>
+            <p>These notes are interleaved chronologically with your commands in the final export.</p>
+        </section>
+
+        <section id="exporting">
+            <h2>6. Exporting Data</h2>
+            <p>BenchToByte offers two primary export modes.</p>
+
+            <h3>4. Export</h3>
+            <p>Generate your lab notebook.</p>
+            <pre><code># Standard (Full Log). The '1' is the Session ID (printed when you start)
+btb export 1 --output log.md
+
+# Daily Summary (Aggregates all today's sessions)
+btb daily --output journal.md</code></pre>
+
+            <h3>Clean Pipeline (Commands Only)</h3>
+            <p>Includes only commands and notes. Output is stripped. Great for sharing pipelines or creating tutorials.</p>
+            <pre><code>btb export 1 --commands-only --output tutorial.md</code></pre>
+        </section>
+
+        <section id="isolation">
+            <h2>7. Project Isolation</h2>
+            <p>
+                By default, <code>btb</code> stores all data in <code>~/.bench_to_byte/btb.db</code>. However, you often want to keep project data separate.
+            <h3>1. Initialise</h3>
+            <p>
+                Set up the database. By default, <code>btb init</code> creates a <b>local project database</b> (<code>.btb.db</code>) in the current folder.
+            </p>
+            <pre><code># Project Isolated (default)
+btb init
+
+# Global (User Home)
+btb init --global</code></pre>
+            
+            <p>
+                This creates a hidden <code>.btb.db</code> file in the current directory. BenchToByte is smart—any time you run <code>btb session</code> from this directory (or any subdirectory), it will detect this local database and use it instead of the global one.
+            </p>
+        </section>
+
+        <section id="cli-reference">
+            <h2>8. CLI Reference</h2>
+            
+            <h3><code>init</code></h3>
+            <ul>
+                <li><code>--local / -l</code>: Create database in current directory.</li>
+            </ul>
+
+            <h3><code>session</code></h3>
+            <ul>
+                <li><code>--name [str]</code>: Name of the session.</li>
+            </ul>
+
+            <h3><code>export</code></h3>
+            <ul>
+                <li><code>SESSION_ID</code>: The ID integer of the session.</li>
+                <li><code>--output / -o [file]</code>: Target filename.</li>
+                <li><code>--commands-only / -c</code>: Skip terminal output.</li>
+            </ul>
+
+            <h3><code>snapshot</code></h3>
+            <ul>
+                <li><code>--message / -m [str]</code>: Commit message (default: "Snapshot").</li>
+                <li>Initialises Git if missing, stages all files, and commits them.</li>
+            </ul>
+        </section>
+
+        <section id="troubleshooting">
+            <h2>9. Troubleshooting</h2>
+            
+            <div class="warning">
+                <strong>"OperationalError: no such table"</strong><br>
+                This means the database schema is out of sync. Run <code>btb init</code> again to migrate/fix it.
+            </div>
+
+            <p><strong>Zsh Hooks Not Firing?</strong></p>
+            <p>Ensure you are utilising Zsh as your default shell. BenchToByte defaults to Zsh for its hook capabilities.</p>
+        </section>
+
+    </main>
+</div>
+
+</body>
+</html>
